@@ -46,9 +46,8 @@
 <label for="freeInput">臨床情境或研究問題</label>
 <textarea id="freeInput" class="free-text" placeholder="例如：對於住院高齡病人，多面向跌倒預防措施相較於常規護理，是否能降低跌倒發生率？"></textarea>
 <div class="ex-samples"><button type="button" class="action" data-free-example="intervention">試試：介入型</button><button type="button" class="action" data-free-example="diagnosis">試試：診斷型</button><button type="button" class="action" data-free-example="meaning">試試：意義型</button></div>
-<div class="field"><label for="freeType">問題類型（由同學確認）</label><select id="freeType"><option value="auto">由系統初步推測</option><option value="intervention">介入／治療</option><option value="issue">臨床議題</option><option value="meaning">意義／經驗</option><option value="prognosis">預後／預測</option><option value="diagnosis">診斷／診斷測試</option><option value="etiology">病因／風險因素</option></select><small>相同詞彙在不同題型可能代表不同概念，建議先確認題型。</small></div>
 <div class="actions"><button type="button" class="action primary" id="analyzeBtn">嘗試辨識 PICO(T)</button><button type="button" class="action" id="freeClearBtn">清空輸入</button></div>
-<div class="tagline" style="margin-top:17px"><strong>這個模式如何判斷？</strong> 使用句型、比較詞及時間詞的規則式辨識，不會連線到 AI，也無法理解所有自然語言。未辨識出的欄位不等於原文沒有，請依臨床專業自行核對。</div>
+<div class="tagline" style="margin-top:17px"><strong>這個模式如何判斷？</strong> 使用句型、比較詞、常見族群及時間詞進行規則式辨識，並由系統初步推測題型；不連線到 AI，無法保證理解所有自然語言。未辨識出的欄位不等於原文沒有，請依臨床專業自行核對。</div>
 </section>
 <section class="panel" aria-label="PICO 初步辨識結果">
 <div class="step">分析結果 / 可自行修訂</div><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><h2 style="margin:0">PICO(T) 初步拆解</h2><span id="freeBadge" class="pill">尚未分析</span></div>
@@ -68,14 +67,14 @@
   <p class="desc" style="margin:8px 0 0">先查看 PICO 拆解，再決定是否套用。僅查看不會改變你已填寫的內容。</p>
   <div class="case-cards">
     <article class="case-card"><strong>案例 A｜吞嚥障礙篩檢</strong><p>診斷／診斷測試：比較評估工具的診斷表現。</p><div class="case-buttons"><button type="button" data-case="diagnosis" data-case-action="view">查看解析</button><button type="button" class="apply" data-case="diagnosis" data-case-action="apply">套用至練習</button></div></article>
-    <article class="case-card"><strong>案例 B｜癌症疲憊經驗</strong><p>意義／經驗：探索病人的主觀感受與生命經驗。</p><div class="case-buttons"><button type="button" data-case="meaning" data-case-action="view">查看解析</button><button type="button" class="apply" data-case="meaning" data-case-action="apply">套用至練習</button></div></article>
+    <article class="case-card"><strong>案例 B｜益生菌與腹瀉預防</strong><p>介入／治療：比較益生菌補充與常規照護對抗生素相關腹瀉的影響。</p><div class="case-buttons"><button type="button" data-case="probiotic" data-case-action="view">查看解析</button><button type="button" class="apply" data-case="probiotic" data-case-action="apply">套用至練習</button></div></article>
   </div>
   <div id="casePreview" class="case-preview hidden" aria-live="polite"></div>
 </div>
 <div id="fields"></div>
 <div id="directionSection"><label>結果方向（依需要選擇）</label><div class="radio-row" id="directions"></div></div><hr class="line"><label class="tick"><input id="timeToggle" type="checkbox">加入 T（Time｜時間，可選）</label><div id="timeBox" class="time-box hidden"><label for="timeInput">時間範圍或追蹤期間</label><input id="timeInput" type="text" placeholder="例如：住院期間、12 週、術後 30 天"><small class="muted">若不需要指定時間，取消勾選即可。</small></div>
 <div class="actions"><button type="button" class="action" id="exampleBtn">載入此題型範例</button><button type="button" class="action" id="clearBtn">清空全部欄位</button></div>
-</section><section class="panel" aria-label="研究問題與學習成果"><div class="step">STEP 03 / 即時產生問題</div><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="margin:0">我的臨床研究問題</h2><span class="pill" id="framework">PICO</span></div><p class="desc" style="margin:14px 0">變更左側欄位，問句將自動更新。</p><div class="result" id="result" aria-live="polite"></div><div id="status" class="status"></div><button class="switch" type="button" id="editToggle">手動修訂問句</button><div class="edit-panel hidden" id="editPanel"><label for="manualQuestion">自行修改的最終問句</label><textarea id="manualQuestion"></textarea><p class="muted">手動修訂後會優先使用此版本；按「恢復自動產生」可回到模板。</p><button class="action" type="button" id="restoreBtn">恢復自動產生</button></div><div class="actions"><button type="button" class="action primary" id="copyBtn">複製研究問題</button><button type="button" class="action" id="copyAllBtn">複製完整 PICO</button><button type="button" class="action" id="downloadBtn">下載文字成果</button><button type="button" class="action" id="printBtn">列印／另存 PDF</button></div><hr class="line"><div class="step">STEP 04 / 自我檢查</div><h2>檢視你的問題</h2><div id="checklist" class="hint"></div><hr class="line"><h2>學習成果摘要</h2><div class="summary" id="summary"></div><p class="notice">教學提醒：此工具的檢查僅確認欄位完整性與基本邏輯，不代表研究問題已具備良好的可搜尋性或研究品質。Meaning 題型依課程要求保留 PICO 四欄，其中 C 可寫參照經驗、比較脈絡，或註明「無明確比較」。請勿輸入可識別病人的個人資訊。本頁資料僅在目前瀏覽器分頁內處理，不會自動傳送至伺服器。</p></section></div></section></main><div id="toast" role="status"></div>
+</section><section class="panel" aria-label="研究問題與學習成果"><div class="step">STEP 03 / 即時產生問題</div><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="margin:0">我的臨床研究問題</h2><span class="pill" id="framework">PICO</span></div><p class="desc" style="margin:14px 0">變更左側欄位，問句將自動更新。</p><div class="result" id="result" aria-live="polite"></div><div id="status" class="status"></div><button class="switch" type="button" id="editToggle">手動修訂問句</button><div class="edit-panel hidden" id="editPanel"><label for="manualQuestion">自行修改的最終問句</label><textarea id="manualQuestion"></textarea><p class="muted">手動修訂後會優先使用此版本；按「恢復自動產生」可回到模板。</p><button class="action" type="button" id="restoreBtn">恢復自動產生</button></div><div class="actions"><button type="button" class="action primary" id="copyBtn">複製研究問題</button><button type="button" class="action" id="copyAllBtn">複製完整 PICO</button><button type="button" class="action" id="downloadBtn">下載文字成果</button><button type="button" class="action" id="printBtn">列印／另存 PDF</button></div><hr class="line"><div class="step">STEP 04 / 自我檢查</div><h2>檢視你的問題</h2><div id="checklist" class="hint"></div><hr class="line"><h2>學習成果摘要</h2><div class="summary" id="summary"></div><p class="notice">教學提醒：此工具的檢查僅確認欄位完整性與基本邏輯，不代表研究問題已具備良好的可搜尋性或研究品質。Meaning 題型依課程要求保留 PICO 四欄，其中 C 可寫參照經驗、比較脈絡，或註明「無明確比較」。</p></section></div></section></main><div id="toast" role="status"></div>
 <script>
 'use strict';
 const SPECS={
@@ -99,10 +98,13 @@ function toast(msg){const t=el('toast');t.textContent=msg;t.style.display='block
 async function copy(text){try{await navigator.clipboard.writeText(text);toast('已複製到剪貼簿')}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();let ok=document.execCommand('copy');ta.remove();toast(ok?'已複製到剪貼簿':'複製失敗，請手動選取文字')}}
 const EXTRA_CASES={
  diagnosis:{title:'案例 A｜吞嚥障礙篩檢',kind:'diagnosis',values:['疑似吞嚥障礙的成人病人','床邊吞嚥篩檢工具','標準化吞嚥評估','吞嚥障礙'],context:'臨床護理師希望了解床邊篩檢工具是否能有效辨識有吞嚥障礙風險的病人。',note:'診斷準確度研究需留意參照標準、敏感度與特異度。這裡的句型是教學練習，並未宣稱某工具已被證實較準確。'},
- meaning:{title:'案例 B｜癌症疲憊經驗',kind:'meaning',values:['初次接受化學治療的癌症病人','治療期間的疲憊經驗','無明確比較','疲憊對日常生活與自我認同的影響'],context:'臨床護理師想了解初次接受化學治療的病人，如何描述癌因性疲憊及其生活意義。',note:'Meaning 題型依課程保留 PICO 四欄；C 可填「無明確比較」，但質性研究本身不需要強制設置比較組。'}
+ probiotic:{title:'案例 B｜益生菌與腹瀉預防',kind:'intervention',values:['接受抗生素治療的成人病人','補充益生菌','未補充益生菌的常規照護','抗生素相關腹瀉發生率'],context:'臨床護理師想了解，對接受抗生素治療的成人病人，補充益生菌能否降低抗生素相關腹瀉的發生率。',note:'此為介入型 PICO 問題示範；益生菌的菌株、劑量、使用時間及病人風險應再具體化。此問句不代表已證實益生菌對所有病人有效。'}
 };
-function previewCase(id){const x=EXTRA_CASES[id];if(!x)return;const p=el('casePreview');const q=SPECS[x.kind].make(x.values,SPECS[x.kind].directions[0]||'');p.innerHTML=`<h4>${escapeHtml(x.title)}｜PICO 解析</h4><p class="desc">${escapeHtml(x.context)}</p><dl>${x.values.map((v,i)=>`<dt>${'PICO'[i]}</dt><dd>${escapeHtml(v)}</dd>`).join('')}</dl><p class="question"><strong>範例問句：</strong>${escapeHtml(q)}</p><p class="case-note">${escapeHtml(x.note)}</p>`;p.classList.remove('hidden')}
-function applyCase(id){const x=EXTRA_CASES[id];if(!x)return;selectType(x.kind);values=[...x.values];direction=SPECS[kind].directions[0]||'';manual=false;el('editPanel').classList.add('hidden');renderForm();update();previewCase(id);toast('已套用「'+x.title+'」');}
+let activePreviewCase=null;
+function syncPreviewButtons(){document.querySelectorAll('button[data-case-action="view"]').forEach(b=>{const open=b.dataset.case===activePreviewCase;b.textContent=open?'收合解析':'查看解析';b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-controls','casePreview')})}
+function closeCasePreview(){activePreviewCase=null;el('casePreview').classList.add('hidden');el('casePreview').innerHTML='';syncPreviewButtons()}
+function previewCase(id){const x=EXTRA_CASES[id];if(!x)return;if(activePreviewCase===id){closeCasePreview();return;}const p=el('casePreview');const q=SPECS[x.kind].make(x.values,SPECS[x.kind].directions[0]||'');p.innerHTML=`<h4>${escapeHtml(x.title)}｜PICO 解析</h4><p class="desc">${escapeHtml(x.context)}</p><dl>${x.values.map((v,i)=>`<dt>${'PICO'[i]}</dt><dd>${escapeHtml(v)}</dd>`).join('')}</dl><p class="question"><strong>範例問句：</strong>${escapeHtml(q)}</p><p class="case-note">${escapeHtml(x.note)}</p>`;p.classList.remove('hidden');activePreviewCase=id;syncPreviewButtons()}
+function applyCase(id){const x=EXTRA_CASES[id];if(!x)return;selectType(x.kind);values=[...x.values];direction=SPECS[kind].directions[0]||'';manual=false;el('editPanel').classList.add('hidden');renderForm();update();closeCasePreview();toast('已套用「'+x.title+'」');}
 el('caseExamples').addEventListener('click',e=>{const b=e.target.closest('button[data-case]');if(!b)return;if(b.dataset.caseAction==='view')previewCase(b.dataset.case);else if(b.dataset.caseAction==='apply')applyCase(b.dataset.case)});
 el('timeToggle').addEventListener('change',e=>{el('timeBox').classList.toggle('hidden',!e.target.checked);update()});el('timeInput').addEventListener('input',update);el('exampleBtn').addEventListener('click',()=>{values=[...SPECS[kind].example];manual=false;el('editPanel').classList.add('hidden');renderForm();update();toast('已載入範例')});el('clearBtn').addEventListener('click',()=>{values=['','','',''];manual=false;el('editPanel').classList.add('hidden');el('timeToggle').checked=false;el('timeBox').classList.add('hidden');el('timeInput').value='';renderForm();update()});el('editToggle').addEventListener('click',()=>{let hidden=el('editPanel').classList.contains('hidden');el('editPanel').classList.toggle('hidden',!hidden);if(hidden){el('manualQuestion').value=finalQuestion();manual=true;update()}});el('manualQuestion').addEventListener('input',()=>{manual=true;update()});el('restoreBtn').addEventListener('click',()=>{manual=false;el('editPanel').classList.add('hidden');update()});el('copyBtn').addEventListener('click',()=>copy(finalQuestion()));el('copyAllBtn').addEventListener('click',()=>copy(allText()));el('downloadBtn').addEventListener('click',()=>{const b=new Blob([allText()],{type:'text/plain;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='PICO_練習成果.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});el('printBtn').addEventListener('click',()=>window.print());renderForm();initTypes();update();
 
@@ -121,6 +123,21 @@ function trimmed(s){return (s||'').replace(/^[，。；、\s]+|[，。；、？?
 function extractTime(text){const m=text.match(/(?:在|於|追蹤|持續|經過|治療後|術後)?\s*(?:住院期間|治療期間|出院後\s*\d+\s*(?:天|週|個月|月|年)|術後\s*\d+\s*(?:天|週|個月|月|年)|\d+\s*(?:天|週|個月|月|年)(?:內|後|期間)?)/);return m?trimmed(m[0]):''}
 function detectElements(raw,kind){const text=normalizeText(raw);let v=['','','',''];if(!text)return {v,time:'',notes:['尚未輸入文字。']};
  const time=extractTime(text);
+ // 口語簡短句式，例如「下肢肌力訓練是否能改善老人的跌倒風險？」
+ // 辨識族群的修飾語與結果，並保留原文沒有明示的 C 為空白。
+ const short=text.match(/^(.{2,90}?)(?:是否能|是否可以|能否|可否|能不能|是否會)(?:有效地?|更有效地?|顯著地?)?(?:降低|減少|改善|提升|提高|增加|改變|預防)([^，。？！?]{2,120})[？?。]?$/);
+ if(short && kind==='intervention' && !/[，,]|相較於|比起|相比/.test(short[1])){
+   const candidateI=trimmed(short[1]);
+   let candidateO=trimmed(short[2]);
+   const person=candidateO.match(/^(?:對|於)?((?:(?:住院|社區|術後|接受治療的|罹癌的|患有慢性病的))?(?:老人|老年人|高齡者|長者|成人|兒童|青少年|病人|患者|護理師|照顧者|家屬|學生|孕婦|婦女))(?:的|之)(.+)$/);
+   if(person){v[0]=trimmed(person[1]);candidateO=trimmed(person[2]);}
+   else {
+     const endPerson=candidateI.match(/^(.{2,80}?)對(?:於)?(.{2,40}?(?:老人|老年人|高齡者|長者|成人|兒童|病人|患者))$/);
+     if(endPerson){v[1]=trimmed(endPerson[1]);v[0]=trimmed(endPerson[2]);}
+   }
+   v[1]=v[1]||candidateI;v[3]=candidateO;
+   return {v:v.map(trimmed),time,notes:[]};
+ }
  // 最容易辨認的結構式中文 PICO：對於P，I相較於C，是否能...O
  let m=text.match(/(?:對於|針對|在)([^，。？！?]{2,100})(?:，|,)([^，。？！?]{2,130}?)(?:相較於|與|比起|比較於)([^，。？！?]{2,110})(?:，|,)([^。？！?]{3,160})/);
  if(m){v[0]=trimmed(m[1]);v[1]=trimmed(m[2]);v[2]=trimmed(m[3]);v[3]=trimmed(m[4]).replace(/^(?:是否(?:能夠|能|會)?|能否|可否|有沒有|能不能|是否可以|是否較|其)?(?:更有效地?|更準確地?|降低|提升|增加|改善|減少|改變|辨識|診斷|預測|導致|提高|較高|較低|對|與|在|能|有)/,'');}
@@ -141,6 +158,10 @@ function detectElements(raw,kind){const text=normalizeText(raw);let v=['','','',
   let outcome=text.match(/(?:是否能|能否|是否會|是否較|可以|能夠)(?:更有效地?|更準確地?|降低|減少|提升|提高|增加|改善|改變|辨識|診斷|預測|影響)([^。？！?，]{2,110})/);
   if(outcome&&!v[3])v[3]=trimmed(outcome[1]);
  }
+ if(kind==='intervention' && v[3] && !v[0]){
+   const mO=v[3].match(/^((?:老人|老年人|高齡者|長者|成人|兒童|病人|患者|孕婦|護理師))的(.+)$/);
+   if(mO){v[0]=mO[1];v[3]=mO[2];}
+ }
  if(kind==='meaning'&&!v[2]&&v[1])v[2]='無明確比較';
  if(v[3])v[3]=trimmed(v[3].replace(/(?:在|於)\s*(?:住院期間|\d+\s*(?:天|週|個月|月|年)(?:內|後|期間)?)\s*$/,''));
  if(v[3])v[3]=trimmed(v[3].replace(/^(?:否|能|可|會|使)/,''));
@@ -153,19 +174,19 @@ function showDraft(){if(!draft.analyzed)return;const s=SPECS[draft.kind];const v
  const all=[...v,draft.time];el('detectedFields').innerHTML=names.map((name,j)=>`<div class="detect-row"><label for="detected${j}">${name}</label><input id="detected${j}" type="text" value="${escapeHtml(all[j])}" placeholder="${j===4?'可留空':s.hints[j]||'可自行填寫'}"><small>${j===4?'時間不是必填項目；若不需要指定時間可留白。':j===2&&draft.kind==='meaning'?'質性研究可註明「無明確比較」。':'請核對辨識內容；若有誤，直接在此修改。'}</small></div>`).join('');
  el('detectedFields').querySelectorAll('input').forEach((inp,j)=>inp.addEventListener('input',()=>{if(j<4)draft.values[j]=inp.value;else draft.time=inp.value;evaluateDraft()}));evaluateDraft();}
 function evaluateDraft(){const v=draft.values.map(x=>x.trim());const missing=['P','I','C','O'].filter((x,j)=>!v[j]);const problems=[];if(v[1]&&v[2]&&v[1]===v[2]&&draft.kind!=='meaning')problems.push('I 與 C 完全相同，請確認是否有真正的比較條件。');if(v[3]&&v[3].length<2)problems.push('O 描述過短，建議具體化結果或經驗。');if(draft.kind==='meaning')problems.push('Meaning 的 C 可註明「無明確比較」，不必強制設定比較組；O 可寫欲理解的經驗或意義。');if(draft.kind==='diagnosis')problems.push('診斷問題需確認參照標準及診斷準確性指標，不能只根據問句認定測試有效。');
- let summary=missing.length?`目前辨識 ${4-missing.length}/4 個必要欄位。尚需確認或補充：${missing.join('、')}。`:'P、I、C、O 四欄均有內容；僅通過初步結構完整性檢查，尚未代表研究問題品質合格。';if(!draft.time.trim())summary+=' T 為選填，未指定時間不扣分。';
- el('freeBadge').textContent=missing.length?`待補充 ${missing.length} 項`:'欄位已填齊';el('freeSummary').textContent=`初步辨識題型：${SPECS[draft.kind].zh}。你可以修改右側任一欄，完成自我檢查。`;
+ let summary=missing.length?`目前辨識 ${4-missing.length}/4 個必要欄位。尚需確認或補充：${missing.join('、')}。`:'P、I、C、O 四欄均有內容；僅通過初步結構完整性檢查，尚未代表研究問題品質合格。';if(missing.includes('C'))summary+=' 建議補充比較措施，例如常規照護、無介入或其他運動訓練；請依實際臨床問題選擇，系統不會自行編造。';if(!draft.time.trim())summary+=' T 為選填，未指定時間不扣分。';
+ el('freeBadge').textContent=missing.length?`待補充 ${missing.length} 項`:'欄位已填齊';el('freeSummary').textContent=`系統推測題型：${SPECS[draft.kind].zh}（僅供參考）。你可以修改右側任一欄，完成自我檢查。`;
  el('freeFeedback').innerHTML=`<strong>${escapeHtml(summary)}</strong>${problems.length?`<ul class="analysis-check">${problems.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul>`:''}<p class="note-critical">請再檢查：族群是否明確？I 與 C 是否有意義？O 是否可觀察或適合質性探究？語句是否暗示不恰當的因果關係？</p>`;
  const vv=v.map((x,j)=>x||`＿＿（${'PICO'[j]}）`);let d=SPECS[draft.kind].directions[0]||'';let q=SPECS[draft.kind].make(vv,d);if(draft.time.trim())q=`在${draft.time.trim()}的觀察期間，${q}`;el('freeQuestion').textContent=q;
 }
-function analyzeFree(){const raw=el('freeInput').value;const chosen=el('freeType').value;const kind=chosen==='auto'?detectKind(raw):chosen;const out=detectElements(raw,kind);draft={values:out.v,time:out.time,kind,analyzed:true};showDraft();}
+function analyzeFree(){const raw=el('freeInput').value;const kind=detectKind(raw);const out=detectElements(raw,kind);draft={values:out.v,time:out.time,kind,analyzed:true};showDraft();}
 function sendToStructured(){if(!draft.analyzed)return;selectType(draft.kind);values=[...draft.values];direction=SPECS[kind].directions[0]||'';el('timeToggle').checked=!!draft.time;el('timeBox').classList.toggle('hidden',!draft.time);el('timeInput').value=draft.time;renderForm();update();setTab('structured');document.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'start'});toast('已將辨識與修訂結果帶入結構化練習');}
 el('tabFree').addEventListener('click',()=>setTab('free'));
 el('tabStructured').addEventListener('click',()=>setTab('structured'));
 el('analyzeBtn').addEventListener('click',analyzeFree);
-el('freeType').addEventListener('change',()=>{if(draft.analyzed)analyzeFree()});
-el('freeClearBtn').addEventListener('click',()=>{el('freeInput').value='';el('freeType').value='auto';draft={values:['','','',''],time:'',kind:'intervention',analyzed:false};el('detectedFields').classList.add('hidden');el('freeFeedback').classList.add('hidden');el('freeQuestionWrap').classList.add('hidden');el('freeSummary').textContent='請在左側輸入臨床問題並點選「嘗試辨識」。';el('freeBadge').textContent='尚未分析'});
-document.querySelectorAll('[data-free-example]').forEach(b=>b.addEventListener('click',()=>{el('freeInput').value=FREE_EXAMPLES[b.dataset.freeExample];el('freeType').value=b.dataset.freeExample;analyzeFree()}));
+
+el('freeClearBtn').addEventListener('click',()=>{el('freeInput').value='';draft={values:['','','',''],time:'',kind:'intervention',analyzed:false};el('detectedFields').classList.add('hidden');el('freeFeedback').classList.add('hidden');el('freeQuestionWrap').classList.add('hidden');el('freeSummary').textContent='請在左側輸入臨床問題並點選「嘗試辨識」。';el('freeBadge').textContent='尚未分析'});
+document.querySelectorAll('[data-free-example]').forEach(b=>b.addEventListener('click',()=>{el('freeInput').value=FREE_EXAMPLES[b.dataset.freeExample];analyzeFree()}));
 el('sendStructuredBtn').addEventListener('click',sendToStructured);
 el('freeCopyBtn').addEventListener('click',()=>copy(`PICO Learning Studio｜自由輸入初步辨識\n臨床問題：${el('freeInput').value}\n問題類型：${SPECS[draft.kind].zh}\n${['P','I','C','O'].map((x,i)=>`${x}：${draft.values[i]}`).join('\n')}\nT：${draft.time||'不指定'}\n\n參考問句：${el('freeQuestion').textContent}\n\n提醒：系統為規則式初步辨識，需人工確認。`));
 
