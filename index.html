@@ -6,9 +6,61 @@
 <style>
 :root{font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#16304a;background:#f3f7fb}*{box-sizing:border-box}body{margin:0}.shell{max-width:1080px;margin:auto;padding:26px 18px 48px}.head{display:flex;gap:14px;align-items:center;margin-bottom:22px}.logo{width:52px;height:52px;display:grid;place-items:center;background:#126c83;color:white;border-radius:16px;font-weight:800;font-size:24px}h1{font-size:26px;margin:0}h2{font-size:18px;margin:0 0 14px}p{margin:5px 0;color:#536677}.eyebrow{font-size:12px;letter-spacing:.1em;color:#54798b;font-weight:700}.layout{display:grid;grid-template-columns:1.12fr .88fr;gap:18px}.panel{background:white;border:1px solid #dae5ec;border-radius:18px;padding:22px;box-shadow:0 3px 15px #24415c0a}.type-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.type{background:#f8fbfd;border:1px solid #d8e3eb;color:#28455a;text-align:left;border-radius:11px;padding:11px 12px;cursor:pointer;min-height:70px}.type strong{display:block;font-size:14px}.type small{color:#61758a;font-size:12px}.type.active{border:2px solid #0c7889;background:#e8f6f7;padding:10px 11px}.step{font-size:12px;color:#0c7785;font-weight:750;letter-spacing:.02em;margin:0 0 9px}.line{border:0;border-top:1px solid #e3eaf0;margin:21px 0}.desc{line-height:1.6;font-size:14px;margin:0 0 13px}.field{margin-bottom:14px}label{font-size:14px;font-weight:700;display:block;margin-bottom:7px}.field small{color:#65778a;display:block;line-height:1.5;margin-top:5px}input[type=text],textarea,select{width:100%;font:inherit;border-radius:10px;border:1px solid #bdcedb;background:#fff;color:#1d374c;padding:11px 12px;outline:none}input:focus,textarea:focus,select:focus{border-color:#08798b;box-shadow:0 0 0 3px #0e87931c}textarea{min-height:95px;resize:vertical}.radio-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.chip{display:inline-flex;align-items:center;gap:6px;border-radius:9px;background:#f3f7fa;border:1px solid #dbe5ec;padding:9px 11px;font-size:13px;cursor:pointer}.chip input{accent-color:#087b8a}.tick{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}.tick input{width:18px;height:18px;accent-color:#087b8a}.time-box{margin-top:10px}.result{background:#edf7f8;border:1px solid #c5e4e7;border-radius:13px;padding:17px;font-size:17px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}.pill{display:inline-block;border-radius:20px;background:#e7f1f6;padding:5px 9px;color:#2c6b82;font-size:12px;font-weight:700}.status{font-size:13px;line-height:1.7;margin:13px 0;color:#835918}.good{color:#16705f}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}button.action{font:inherit;border:1px solid #c4d5df;border-radius:10px;padding:10px 13px;background:white;color:#235068;cursor:pointer;font-weight:650}.action.primary{background:#0b7586;color:white;border-color:#0b7586}.action:focus-visible,.type:focus-visible{outline:3px solid #8fc7d1;outline-offset:2px}.hint{background:#f7f9fc;border-left:3px solid #5e9aaa;padding:12px 14px;border-radius:6px;color:#51687b;font-size:13px;line-height:1.8}.summary{font-size:14px;white-space:pre-wrap;line-height:1.8;color:#3a5367}.notice{font-size:12px;line-height:1.6;color:#667b8c;margin-top:15px}.hidden{display:none!important}.muted{color:#668090;font-size:13px}.switch{border:0;background:transparent;color:#087789;text-decoration:underline;cursor:pointer;padding:4px 0;font:inherit;font-size:13px}#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);border-radius:12px;background:#173e50;color:#fff;padding:10px 17px;box-shadow:0 8px 20px #142c3940;display:none;z-index:5}@media(max-width:770px){.layout{grid-template-columns:1fr}.shell{padding:16px 12px 32px}.panel{padding:17px}h1{font-size:22px}.type-grid{grid-template-columns:1fr 1fr}}@media print{body{background:white}.shell{max-width:none;padding:0}.head{margin-bottom:10px}.layout{display:block}.layout>.panel:first-child{display:none}.panel{box-shadow:none;border:0;padding:0}.actions,.notice,.step,.edit-panel,.switch{display:none!important}.result{background:#fff;border:1px solid #ccc}h1{font-size:20px}}
 .case-wrap{margin:4px 0 22px;border:1px solid #d2e4eb;border-radius:14px;padding:15px;background:#f6fbfd}.case-head{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.case-head h3{font-size:15px;margin:0}.case-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.case-card{background:white;border:1px solid #d7e4ec;border-radius:11px;padding:12px;min-width:0}.case-card strong{display:block;font-size:14px}.case-card p{font-size:12px;line-height:1.55;margin:5px 0 10px}.case-buttons{display:flex;gap:6px;flex-wrap:wrap}.case-buttons button{font:inherit;font-size:12px;border:1px solid #a9c6d1;background:white;color:#176b7c;padding:7px 9px;border-radius:8px;cursor:pointer}.case-buttons button.apply{background:#0b7586;color:white;border-color:#0b7586}.case-preview{border-top:1px solid #d8e7ec;margin-top:13px;padding-top:13px}.case-preview h4{margin:0 0 9px;font-size:14px}.case-preview dl{margin:0;display:grid;grid-template-columns:32px 1fr;gap:7px 9px;font-size:13px;line-height:1.65}.case-preview dt{font-weight:800;color:#0a7585}.case-preview dd{margin:0}.case-preview .question{background:#e8f4f5;padding:10px;border-radius:8px;line-height:1.7;margin:10px 0 0;color:#21475c;font-size:13px}.case-preview .case-note{font-size:12px;line-height:1.65;margin-top:9px}.case-buttons button:focus-visible{outline:3px solid #8fc7d1;outline-offset:2px}@media(max-width:480px){.case-cards{grid-template-columns:1fr}}@media print{.case-wrap{display:none!important}}
+
+/* 兩種學習模式 */
+.tabs{display:flex;gap:10px;margin:0 0 18px;padding:6px;background:#e9f1f6;border-radius:15px;border:1px solid #d6e2eb}
+.tab-btn{border:0;background:transparent;color:#36596d;font:inherit;font-weight:750;padding:12px 18px;border-radius:11px;cursor:pointer;flex:1;text-align:center}
+.tab-btn[aria-selected="true"]{background:#fff;color:#087789;box-shadow:0 2px 8px #24415c1b}
+.tab-btn:focus-visible{outline:3px solid #8fc7d1;outline-offset:2px}
+.free-layout{display:grid;grid-template-columns:1.02fr .98fr;gap:18px}
+.free-text{min-height:155px;line-height:1.7}
+.mini-heading{font-size:14px;font-weight:800;color:#21495f;margin:0 0 10px}
+.tagline{background:#f0f8fa;border:1px solid #d2e9ec;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.7;color:#36576b}
+.ex-samples{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.ex-samples button{font-size:13px}
+.detected{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0}
+.detect-row{border:1px solid #e0e9ef;border-radius:11px;padding:10px 12px;background:#fbfdff}
+.detect-row label{margin:0 0 5px}
+.detect-row small{display:block;margin:5px 0 0;color:#6d8090;font-size:12px}
+.detect-row input{padding:9px 10px}
+.confidence{font-size:12px;padding:4px 9px;border-radius:20px;font-weight:700;background:#e5f3f0;color:#126a5a}
+.confidence.unclear{background:#fff5df;color:#795820}
+.analysis-check{line-height:1.7;font-size:13px;margin:9px 0 0;padding-left:19px;color:#465e70}
+.analysis-check li{margin:5px 0}
+.free-result{min-height:70px}
+.note-critical{font-size:12px;color:#6b7683;line-height:1.7}
+@media(max-width:770px){.free-layout{grid-template-columns:1fr}.tabs{gap:4px}.tab-btn{padding:11px 7px;font-size:13px}}
+@media print{.tabs,#freeTab{display:none!important}#structuredTab{display:block!important}}
 </style>
 </head><body>
 <main class="shell"><header class="head"><div class="logo">P</div><div><div class="eyebrow">EVIDENCE-BASED NURSING</div><h1>PICO Learning Studio</h1><p>中文版互動式臨床問題建構練習｜免登入・免安裝</p></div></header>
+<nav class="tabs" role="tablist" aria-label="PICO 練習模式">
+<button id="tabFree" class="tab-btn" type="button" role="tab" aria-selected="true" aria-controls="freeTab">✦ 自由輸入與初步辨識</button>
+<button id="tabStructured" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="structuredTab">▦ PICO 結構化練習</button>
+</nav>
+<section id="freeTab" role="tabpanel" aria-labelledby="tabFree">
+<div class="free-layout">
+<section class="panel" aria-label="自由輸入臨床問題">
+<div class="step">模式一 / 從文字開始</div><h2>寫下你的臨床問題</h2>
+<p class="desc">可以用自然的中文描述照護困境、比較措施或預期成果。按「嘗試辨識」後，系統會找出可能的 P、I、C、O 與 T。</p>
+<label for="freeInput">臨床情境或研究問題</label>
+<textarea id="freeInput" class="free-text" placeholder="例如：對於住院高齡病人，多面向跌倒預防措施相較於常規護理，是否能降低跌倒發生率？"></textarea>
+<div class="ex-samples"><button type="button" class="action" data-free-example="intervention">試試：介入型</button><button type="button" class="action" data-free-example="diagnosis">試試：診斷型</button><button type="button" class="action" data-free-example="meaning">試試：意義型</button></div>
+<div class="field"><label for="freeType">問題類型（由同學確認）</label><select id="freeType"><option value="auto">由系統初步推測</option><option value="intervention">介入／治療</option><option value="issue">臨床議題</option><option value="meaning">意義／經驗</option><option value="prognosis">預後／預測</option><option value="diagnosis">診斷／診斷測試</option><option value="etiology">病因／風險因素</option></select><small>相同詞彙在不同題型可能代表不同概念，建議先確認題型。</small></div>
+<div class="actions"><button type="button" class="action primary" id="analyzeBtn">嘗試辨識 PICO(T)</button><button type="button" class="action" id="freeClearBtn">清空輸入</button></div>
+<div class="tagline" style="margin-top:17px"><strong>這個模式如何判斷？</strong> 使用句型、比較詞及時間詞的規則式辨識，不會連線到 AI，也無法理解所有自然語言。未辨識出的欄位不等於原文沒有，請依臨床專業自行核對。</div>
+</section>
+<section class="panel" aria-label="PICO 初步辨識結果">
+<div class="step">分析結果 / 可自行修訂</div><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><h2 style="margin:0">PICO(T) 初步拆解</h2><span id="freeBadge" class="pill">尚未分析</span></div>
+<p class="desc" id="freeSummary" style="margin:14px 0">請在左側輸入臨床問題並點選「嘗試辨識」。</p>
+<div id="detectedFields" class="detected hidden"></div>
+<div id="freeFeedback" class="hint hidden" aria-live="polite"></div>
+<div id="freeQuestionWrap" class="hidden"><hr class="line"><div class="mini-heading">依修訂欄位產生的參考問句</div><div id="freeQuestion" class="result free-result"></div><p class="note-critical">此為句型輔助，不能取代研究問題的可回答性、可搜尋性及研究設計評估。</p>
+<div class="actions"><button type="button" class="action" id="freeCopyBtn">複製分析結果</button><button type="button" class="action primary" id="sendStructuredBtn">帶入結構化練習 →</button></div></div>
+</section>
+</div>
+</section>
+<section id="structuredTab" class="hidden" role="tabpanel" aria-labelledby="tabStructured">
 <div class="layout"><section class="panel" aria-label="題型與欄位設定">
 <div class="step">STEP 01 / 問題類型</div><h2>你想回答哪一類臨床問題？</h2><p class="desc">先選擇問題類型，系統將調整 I、C、O 的意義與建議句型。</p><div id="types" class="type-grid"></div><hr class="line"><div class="step">STEP 02 / 問題元素</div><h2>填寫 PICO</h2><p class="desc" id="kindHelp"></p>
 <div class="case-wrap" id="caseExamples" aria-label="額外的臨床案例">
@@ -23,7 +75,7 @@
 <div id="fields"></div>
 <div id="directionSection"><label>結果方向（依需要選擇）</label><div class="radio-row" id="directions"></div></div><hr class="line"><label class="tick"><input id="timeToggle" type="checkbox">加入 T（Time｜時間，可選）</label><div id="timeBox" class="time-box hidden"><label for="timeInput">時間範圍或追蹤期間</label><input id="timeInput" type="text" placeholder="例如：住院期間、12 週、術後 30 天"><small class="muted">若不需要指定時間，取消勾選即可。</small></div>
 <div class="actions"><button type="button" class="action" id="exampleBtn">載入此題型範例</button><button type="button" class="action" id="clearBtn">清空全部欄位</button></div>
-</section><section class="panel" aria-label="研究問題與學習成果"><div class="step">STEP 03 / 即時產生問題</div><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="margin:0">我的臨床研究問題</h2><span class="pill" id="framework">PICO</span></div><p class="desc" style="margin:14px 0">變更左側欄位，問句將自動更新。</p><div class="result" id="result" aria-live="polite"></div><div id="status" class="status"></div><button class="switch" type="button" id="editToggle">手動修訂問句</button><div class="edit-panel hidden" id="editPanel"><label for="manualQuestion">自行修改的最終問句</label><textarea id="manualQuestion"></textarea><p class="muted">手動修訂後會優先使用此版本；按「恢復自動產生」可回到模板。</p><button class="action" type="button" id="restoreBtn">恢復自動產生</button></div><div class="actions"><button type="button" class="action primary" id="copyBtn">複製研究問題</button><button type="button" class="action" id="copyAllBtn">複製完整 PICO</button><button type="button" class="action" id="downloadBtn">下載文字成果</button><button type="button" class="action" id="printBtn">列印／另存 PDF</button></div><hr class="line"><div class="step">STEP 04 / 自我檢查</div><h2>檢視你的問題</h2><div id="checklist" class="hint"></div><hr class="line"><h2>學習成果摘要</h2><div class="summary" id="summary"></div><p class="notice">教學提醒：此工具的檢查僅確認欄位完整性與基本邏輯，不代表研究問題已具備良好的可搜尋性或研究品質。Meaning 題型依課程要求保留 PICO 四欄，其中 C 可寫參照經驗、比較脈絡，或註明「無明確比較」。請勿輸入可識別病人的個人資訊。本頁資料僅在目前瀏覽器分頁內處理，不會自動傳送至伺服器。</p></section></div></main><div id="toast" role="status"></div>
+</section><section class="panel" aria-label="研究問題與學習成果"><div class="step">STEP 03 / 即時產生問題</div><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="margin:0">我的臨床研究問題</h2><span class="pill" id="framework">PICO</span></div><p class="desc" style="margin:14px 0">變更左側欄位，問句將自動更新。</p><div class="result" id="result" aria-live="polite"></div><div id="status" class="status"></div><button class="switch" type="button" id="editToggle">手動修訂問句</button><div class="edit-panel hidden" id="editPanel"><label for="manualQuestion">自行修改的最終問句</label><textarea id="manualQuestion"></textarea><p class="muted">手動修訂後會優先使用此版本；按「恢復自動產生」可回到模板。</p><button class="action" type="button" id="restoreBtn">恢復自動產生</button></div><div class="actions"><button type="button" class="action primary" id="copyBtn">複製研究問題</button><button type="button" class="action" id="copyAllBtn">複製完整 PICO</button><button type="button" class="action" id="downloadBtn">下載文字成果</button><button type="button" class="action" id="printBtn">列印／另存 PDF</button></div><hr class="line"><div class="step">STEP 04 / 自我檢查</div><h2>檢視你的問題</h2><div id="checklist" class="hint"></div><hr class="line"><h2>學習成果摘要</h2><div class="summary" id="summary"></div><p class="notice">教學提醒：此工具的檢查僅確認欄位完整性與基本邏輯，不代表研究問題已具備良好的可搜尋性或研究品質。Meaning 題型依課程要求保留 PICO 四欄，其中 C 可寫參照經驗、比較脈絡，或註明「無明確比較」。請勿輸入可識別病人的個人資訊。本頁資料僅在目前瀏覽器分頁內處理，不會自動傳送至伺服器。</p></section></div></section></main><div id="toast" role="status"></div>
 <script>
 'use strict';
 const SPECS={
@@ -53,4 +105,68 @@ function previewCase(id){const x=EXTRA_CASES[id];if(!x)return;const p=el('casePr
 function applyCase(id){const x=EXTRA_CASES[id];if(!x)return;selectType(x.kind);values=[...x.values];direction=SPECS[kind].directions[0]||'';manual=false;el('editPanel').classList.add('hidden');renderForm();update();previewCase(id);toast('已套用「'+x.title+'」');}
 el('caseExamples').addEventListener('click',e=>{const b=e.target.closest('button[data-case]');if(!b)return;if(b.dataset.caseAction==='view')previewCase(b.dataset.case);else if(b.dataset.caseAction==='apply')applyCase(b.dataset.case)});
 el('timeToggle').addEventListener('change',e=>{el('timeBox').classList.toggle('hidden',!e.target.checked);update()});el('timeInput').addEventListener('input',update);el('exampleBtn').addEventListener('click',()=>{values=[...SPECS[kind].example];manual=false;el('editPanel').classList.add('hidden');renderForm();update();toast('已載入範例')});el('clearBtn').addEventListener('click',()=>{values=['','','',''];manual=false;el('editPanel').classList.add('hidden');el('timeToggle').checked=false;el('timeBox').classList.add('hidden');el('timeInput').value='';renderForm();update()});el('editToggle').addEventListener('click',()=>{let hidden=el('editPanel').classList.contains('hidden');el('editPanel').classList.toggle('hidden',!hidden);if(hidden){el('manualQuestion').value=finalQuestion();manual=true;update()}});el('manualQuestion').addEventListener('input',()=>{manual=true;update()});el('restoreBtn').addEventListener('click',()=>{manual=false;el('editPanel').classList.add('hidden');update()});el('copyBtn').addEventListener('click',()=>copy(finalQuestion()));el('copyAllBtn').addEventListener('click',()=>copy(allText()));el('downloadBtn').addEventListener('click',()=>{const b=new Blob([allText()],{type:'text/plain;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='PICO_練習成果.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});el('printBtn').addEventListener('click',()=>window.print());renderForm();initTypes();update();
+
+
+// —— 模式一：自由文字初步辨識（純瀏覽器規則式；不傳輸資料） ——
+const FREE_EXAMPLES={
+ intervention:'對於住院高齡病人，多面向跌倒預防措施相較於常規護理，是否能降低跌倒發生率？在住院期間觀察。',
+ diagnosis:'對於疑似吞嚥障礙的成人病人，床邊吞嚥篩檢工具相較於標準化吞嚥評估，是否能更準確辨識吞嚥障礙？',
+ meaning:'想了解初次接受化學治療的癌症病人，對於治療期間的疲憊經驗，以及這段經驗對日常生活與自我認同的意義。'
+};
+let draft={values:['','','',''],time:'',kind:'intervention',analyzed:false};
+function setTab(id){const free=id==='free';el('freeTab').classList.toggle('hidden',!free);el('structuredTab').classList.toggle('hidden',free);el('tabFree').setAttribute('aria-selected',String(free));el('tabStructured').setAttribute('aria-selected',String(!free));}
+function normalizeText(x){return x.replace(/[\n\r]/g,' ').replace(/\s+/g,' ').replace(/，/g,'，').trim()}
+function detectKind(t){if(/診斷|篩檢|偵測|辨識|敏感度|特異度|準確/.test(t))return 'diagnosis';if(/經驗|感受|意義|如何看待|如何描述|生活經驗/.test(t))return 'meaning';if(/預後|預測|未來|死亡風險|再住院風險/.test(t))return 'prognosis';if(/暴露|危險因子|風險因素|病因|罹患風險/.test(t))return 'etiology';if(/相關|有何差異|臨床議題|困擾/.test(t))return 'issue';return 'intervention'}
+function trimmed(s){return (s||'').replace(/^[，。；、\s]+|[，。；、？?\s]+$/g,'').trim()}
+function extractTime(text){const m=text.match(/(?:在|於|追蹤|持續|經過|治療後|術後)?\s*(?:住院期間|治療期間|出院後\s*\d+\s*(?:天|週|個月|月|年)|術後\s*\d+\s*(?:天|週|個月|月|年)|\d+\s*(?:天|週|個月|月|年)(?:內|後|期間)?)/);return m?trimmed(m[0]):''}
+function detectElements(raw,kind){const text=normalizeText(raw);let v=['','','',''];if(!text)return {v,time:'',notes:['尚未輸入文字。']};
+ const time=extractTime(text);
+ // 最容易辨認的結構式中文 PICO：對於P，I相較於C，是否能...O
+ let m=text.match(/(?:對於|針對|在)([^，。？！?]{2,100})(?:，|,)([^，。？！?]{2,130}?)(?:相較於|與|比起|比較於)([^，。？！?]{2,110})(?:，|,)([^。？！?]{3,160})/);
+ if(m){v[0]=trimmed(m[1]);v[1]=trimmed(m[2]);v[2]=trimmed(m[3]);v[3]=trimmed(m[4]).replace(/^(?:是否(?:能夠|能|會)?|能否|可否|有沒有|能不能|是否可以|是否較|其)?(?:更有效地?|更準確地?|降低|提升|增加|改善|減少|改變|辨識|診斷|預測|導致|提高|較高|較低|對|與|在|能|有)/,'');}
+ else {
+  let p=text.match(/(?:對於|針對|在|想了解|探討)([^，。？！?]{2,95}?)(?:，|而言|中|的)(?=，|\s|[^，。？！?])/);
+  if(p)v[0]=trimmed(p[1]);
+  let cmp=text.match(/([^，。？！?]{2,120}?)(?:相較於|比起|相比於|與)([^，。？！?]{2,100})(?:，|\s*(?:是否|能否|有何|的差異|之差異))/);
+  if(cmp){v[1]=trimmed(cmp[1].replace(/^(?:對於|針對)[^，]*，/,''));v[2]=trimmed(cmp[2]);}
+  if(kind==='meaning'){
+    let p2=text.match(/(?:想了解|了解|探討|對於)([^，。]{2,90}?(?:病人|患者|護理師|家屬|照顧者|成人|學生|長者))/);
+    if(p2)v[0]=trimmed(p2[1]);
+    let i2=text.match(/(?:對於|在|經歷)([^，。]{2,90}?(?:經驗|歷程|感受|處境|現象))/);
+    if(i2)v[1]=trimmed(i2[1]);
+    let o2=[...text.matchAll(/對(?!於)([^，。？！?]{2,90}?(?:的意義|的影響|的感受))/g)].pop();
+    if(o2)v[3]=trimmed(o2[1]);
+    if(!v[2]&&v[1])v[2]='無明確比較';
+  }
+  let outcome=text.match(/(?:是否能|能否|是否會|是否較|可以|能夠)(?:更有效地?|更準確地?|降低|減少|提升|提高|增加|改善|改變|辨識|診斷|預測|影響)([^。？！?，]{2,110})/);
+  if(outcome&&!v[3])v[3]=trimmed(outcome[1]);
+ }
+ if(kind==='meaning'&&!v[2]&&v[1])v[2]='無明確比較';
+ if(v[3])v[3]=trimmed(v[3].replace(/(?:在|於)\s*(?:住院期間|\d+\s*(?:天|週|個月|月|年)(?:內|後|期間)?)\s*$/,''));
+ if(v[3])v[3]=trimmed(v[3].replace(/^(?:否|能|可|會|使)/,''));
+ if(kind==='diagnosis'&&v[3])v[3]=v[3].replace(/^(?:更準確)?(?:辨識|診斷)/,'');
+ return {v:v.map(trimmed),time,notes:[]};
+}
+function effectiveFields(){return [...document.querySelectorAll('#detectedFields input')].map(x=>x.value.trim())}
+function showDraft(){if(!draft.analyzed)return;const s=SPECS[draft.kind];const v=draft.values;el('detectedFields').classList.remove('hidden');el('freeFeedback').classList.remove('hidden');el('freeQuestionWrap').classList.remove('hidden');
+ const names=['P｜研究對象','I｜介入／關注現象','C｜比較／參照','O｜結果／經驗意義','T｜時間（選填）'];
+ const all=[...v,draft.time];el('detectedFields').innerHTML=names.map((name,j)=>`<div class="detect-row"><label for="detected${j}">${name}</label><input id="detected${j}" type="text" value="${escapeHtml(all[j])}" placeholder="${j===4?'可留空':s.hints[j]||'可自行填寫'}"><small>${j===4?'時間不是必填項目；若不需要指定時間可留白。':j===2&&draft.kind==='meaning'?'質性研究可註明「無明確比較」。':'請核對辨識內容；若有誤，直接在此修改。'}</small></div>`).join('');
+ el('detectedFields').querySelectorAll('input').forEach((inp,j)=>inp.addEventListener('input',()=>{if(j<4)draft.values[j]=inp.value;else draft.time=inp.value;evaluateDraft()}));evaluateDraft();}
+function evaluateDraft(){const v=draft.values.map(x=>x.trim());const missing=['P','I','C','O'].filter((x,j)=>!v[j]);const problems=[];if(v[1]&&v[2]&&v[1]===v[2]&&draft.kind!=='meaning')problems.push('I 與 C 完全相同，請確認是否有真正的比較條件。');if(v[3]&&v[3].length<2)problems.push('O 描述過短，建議具體化結果或經驗。');if(draft.kind==='meaning')problems.push('Meaning 的 C 可註明「無明確比較」，不必強制設定比較組；O 可寫欲理解的經驗或意義。');if(draft.kind==='diagnosis')problems.push('診斷問題需確認參照標準及診斷準確性指標，不能只根據問句認定測試有效。');
+ let summary=missing.length?`目前辨識 ${4-missing.length}/4 個必要欄位。尚需確認或補充：${missing.join('、')}。`:'P、I、C、O 四欄均有內容；僅通過初步結構完整性檢查，尚未代表研究問題品質合格。';if(!draft.time.trim())summary+=' T 為選填，未指定時間不扣分。';
+ el('freeBadge').textContent=missing.length?`待補充 ${missing.length} 項`:'欄位已填齊';el('freeSummary').textContent=`初步辨識題型：${SPECS[draft.kind].zh}。你可以修改右側任一欄，完成自我檢查。`;
+ el('freeFeedback').innerHTML=`<strong>${escapeHtml(summary)}</strong>${problems.length?`<ul class="analysis-check">${problems.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul>`:''}<p class="note-critical">請再檢查：族群是否明確？I 與 C 是否有意義？O 是否可觀察或適合質性探究？語句是否暗示不恰當的因果關係？</p>`;
+ const vv=v.map((x,j)=>x||`＿＿（${'PICO'[j]}）`);let d=SPECS[draft.kind].directions[0]||'';let q=SPECS[draft.kind].make(vv,d);if(draft.time.trim())q=`在${draft.time.trim()}的觀察期間，${q}`;el('freeQuestion').textContent=q;
+}
+function analyzeFree(){const raw=el('freeInput').value;const chosen=el('freeType').value;const kind=chosen==='auto'?detectKind(raw):chosen;const out=detectElements(raw,kind);draft={values:out.v,time:out.time,kind,analyzed:true};showDraft();}
+function sendToStructured(){if(!draft.analyzed)return;selectType(draft.kind);values=[...draft.values];direction=SPECS[kind].directions[0]||'';el('timeToggle').checked=!!draft.time;el('timeBox').classList.toggle('hidden',!draft.time);el('timeInput').value=draft.time;renderForm();update();setTab('structured');document.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'start'});toast('已將辨識與修訂結果帶入結構化練習');}
+el('tabFree').addEventListener('click',()=>setTab('free'));
+el('tabStructured').addEventListener('click',()=>setTab('structured'));
+el('analyzeBtn').addEventListener('click',analyzeFree);
+el('freeType').addEventListener('change',()=>{if(draft.analyzed)analyzeFree()});
+el('freeClearBtn').addEventListener('click',()=>{el('freeInput').value='';el('freeType').value='auto';draft={values:['','','',''],time:'',kind:'intervention',analyzed:false};el('detectedFields').classList.add('hidden');el('freeFeedback').classList.add('hidden');el('freeQuestionWrap').classList.add('hidden');el('freeSummary').textContent='請在左側輸入臨床問題並點選「嘗試辨識」。';el('freeBadge').textContent='尚未分析'});
+document.querySelectorAll('[data-free-example]').forEach(b=>b.addEventListener('click',()=>{el('freeInput').value=FREE_EXAMPLES[b.dataset.freeExample];el('freeType').value=b.dataset.freeExample;analyzeFree()}));
+el('sendStructuredBtn').addEventListener('click',sendToStructured);
+el('freeCopyBtn').addEventListener('click',()=>copy(`PICO Learning Studio｜自由輸入初步辨識\n臨床問題：${el('freeInput').value}\n問題類型：${SPECS[draft.kind].zh}\n${['P','I','C','O'].map((x,i)=>`${x}：${draft.values[i]}`).join('\n')}\nT：${draft.time||'不指定'}\n\n參考問句：${el('freeQuestion').textContent}\n\n提醒：系統為規則式初步辨識，需人工確認。`));
+
 </script></body></html>
