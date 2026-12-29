@@ -31,7 +31,7 @@
 .note-critical{font-size:12px;color:#6b7683;line-height:1.7}
 @media(max-width:770px){.free-layout{grid-template-columns:1fr}.tabs{gap:4px}.tab-btn{padding:11px 7px;font-size:13px}}
 @media print{.tabs,#freeTab{display:none!important}#structuredTab{display:block!important}}
-</style>
+.free-example-top{margin:0 0 19px}.free-example-top .result{margin-top:9px}.free-example-top .note-critical{margin:8px 0 0}</style>
 </head><body>
 <main class="shell"><header class="head"><div class="logo">P</div><div><div class="eyebrow">EVIDENCE-BASED NURSING</div><h1>PICO Learning Studio</h1><p>中文版互動式臨床問題建構練習｜免登入・免安裝</p></div></header>
 <nav class="tabs" role="tablist" aria-label="PICO 練習模式">
@@ -43,6 +43,7 @@
 <section class="panel" aria-label="自由輸入臨床問題">
 <div class="step">模式一 / 從文字開始</div><h2>寫下你的臨床問題</h2>
 <p class="desc">可以用自然的中文描述照護困境、比較措施或預期成果。按「嘗試辨識」後，系統會找出可能的 P、I、C、O 與 T。</p>
+<div id="freeQuestionWrap" class="free-example-top" aria-live="polite"><div class="mini-heading">依修訂欄位產生的參考問句</div><div id="freeQuestion" class="result free-result">對於＿＿（P），＿＿（I）相較於＿＿（C），是否能降低＿＿（O）？</div><p class="note-critical">此為句型輔助，不能取代研究問題的可回答性、可搜尋性及研究設計評估。</p></div>
 <label for="freeInput">臨床情境或研究問題</label>
 <textarea id="freeInput" class="free-text" placeholder="例如：對於住院高齡病人，多面向跌倒預防措施相較於常規護理，是否能降低跌倒發生率？"></textarea>
 <div class="ex-samples"><button type="button" class="action" data-free-example="intervention">試試：介入型</button><button type="button" class="action" data-free-example="diagnosis">試試：診斷型</button><button type="button" class="action" data-free-example="meaning">試試：意義型</button></div>
@@ -54,8 +55,7 @@
 <p class="desc" id="freeSummary" style="margin:14px 0">請在左側輸入臨床問題並點選「嘗試辨識」。</p>
 <div id="detectedFields" class="detected hidden"></div>
 <div id="freeFeedback" class="hint hidden" aria-live="polite"></div>
-<div id="freeQuestionWrap" class="hidden"><hr class="line"><div class="mini-heading">依修訂欄位產生的參考問句</div><div id="freeQuestion" class="result free-result"></div><p class="note-critical">此為句型輔助，不能取代研究問題的可回答性、可搜尋性及研究設計評估。</p>
-<div class="actions"><button type="button" class="action" id="freeCopyBtn">複製分析結果</button><button type="button" class="action primary" id="sendStructuredBtn">帶入結構化練習 →</button></div></div>
+<div id="freeActions" class="actions hidden"><button type="button" class="action" id="freeCopyBtn">複製分析結果</button><button type="button" class="action primary" id="sendStructuredBtn">帶入結構化練習 →</button></div>
 </section>
 </div>
 </section>
@@ -121,55 +121,70 @@ function normalizeText(x){return x.replace(/[\n\r]/g,' ').replace(/\s+/g,' ').re
 function detectKind(t){if(/診斷|篩檢|偵測|辨識|敏感度|特異度|準確/.test(t))return 'diagnosis';if(/經驗|感受|意義|如何看待|如何描述|生活經驗/.test(t))return 'meaning';if(/預後|預測|未來|死亡風險|再住院風險/.test(t))return 'prognosis';if(/暴露|危險因子|風險因素|病因|罹患風險/.test(t))return 'etiology';if(/相關|有何差異|臨床議題|困擾/.test(t))return 'issue';return 'intervention'}
 function trimmed(s){return (s||'').replace(/^[，。；、\s]+|[，。；、？?\s]+$/g,'').trim()}
 function extractTime(text){const m=text.match(/(?:在|於|追蹤|持續|經過|治療後|術後)?\s*(?:住院期間|治療期間|出院後\s*\d+\s*(?:天|週|個月|月|年)|術後\s*\d+\s*(?:天|週|個月|月|年)|\d+\s*(?:天|週|個月|月|年)(?:內|後|期間)?)/);return m?trimmed(m[0]):''}
-function detectElements(raw,kind){const text=normalizeText(raw);let v=['','','',''];if(!text)return {v,time:'',notes:['尚未輸入文字。']};
+function cleanOutcome(value){
+ return trimmed(value).replace(/^(?:是否(?:能夠|能|會|可以)?|能否|可否|能不能|會不會|可以|能)?\s*(?:更有效地?|更準確地?|顯著地?)?\s*(?:降低|減少|改善|提升|提高|增加|改變|預防|減輕|辨識|診斷|影響|減低|促進|使|造成|導致)\s*/,'').replace(/(?:嗎|呢|吧)$/,'').trim();
+}
+function cleanPopulation(value){return trimmed(value).replace(/^(?:對於|對|針對|在|於)/,'').replace(/(?:而言|來說|之中|當中)$/,'').trim();}
+function cleanComparison(value){return trimmed(value).replace(/(?:是否|能否|可否|能不能|是否能|能|會|可以)$/,'').trim();}
+function detectElements(raw,kind){
+ const text=normalizeText(raw);
+ let v=['','','',''];
+ if(!text)return {v,time:'',notes:['尚未輸入文字。']};
  const time=extractTime(text);
- // 口語簡短句式，例如「下肢肌力訓練是否能改善老人的跌倒風險？」
- // 辨識族群的修飾語與結果，並保留原文沒有明示的 C 為空白。
- const short=text.match(/^(.{2,90}?)(?:是否能|是否可以|能否|可否|能不能|是否會)(?:有效地?|更有效地?|顯著地?)?(?:降低|減少|改善|提升|提高|增加|改變|預防)([^，。？！?]{2,120})[？?。]?$/);
- if(short && kind==='intervention' && !/[，,]|相較於|比起|相比/.test(short[1])){
-   const candidateI=trimmed(short[1]);
-   let candidateO=trimmed(short[2]);
-   const person=candidateO.match(/^(?:對|於)?((?:(?:住院|社區|術後|接受治療的|罹癌的|患有慢性病的))?(?:老人|老年人|高齡者|長者|成人|兒童|青少年|病人|患者|護理師|照顧者|家屬|學生|孕婦|婦女))(?:的|之)(.+)$/);
-   if(person){v[0]=trimmed(person[1]);candidateO=trimmed(person[2]);}
-   else {
-     const endPerson=candidateI.match(/^(.{2,80}?)對(?:於)?(.{2,40}?(?:老人|老年人|高齡者|長者|成人|兒童|病人|患者))$/);
-     if(endPerson){v[1]=trimmed(endPerson[1]);v[0]=trimmed(endPerson[2]);}
-   }
-   v[1]=v[1]||candidateI;v[3]=candidateO;
-   return {v:v.map(trimmed),time,notes:[]};
+ let body=text.replace(/[？?。]+$/,'').trim();
+ const notes=[];
+ // 1. 優先抽出句首的「對於 P，／對於 P 來說，」，避免將 P 誤留在 I 或 O。
+ const subject=body.match(/^(?:對於|針對|就|以)([^，,。？！?]{2,90}?)(?:來說|而言)?[，,]/);
+ if(subject){v[0]=cleanPopulation(subject[1]);body=body.slice(subject[0].length).trim();}
+ // 2. 先找出效果／診斷問句的結尾與 O；支援「是否能降低」、「能降低」、「會降低」等。
+ const outcomeVerb=/(?:是否\s*(?:能夠|可以|能|會)?|能否|可否|能不能|會不會|可以|能夠|能|會)?\s*(?:更有效地?|更準確地?|顯著地?)?\s*(降低|減少|改善|提升|提高|增加|改變|預防|減輕|減低|促進|辨識|診斷|影響|使|造成|導致)/g;
+ let verbMatch,found=[];
+ while((verbMatch=outcomeVerb.exec(body))!==null){
+   // 從句尾挑最後一個結果動詞，以免把前方介入描述誤當結果。
+   const rest=body.slice(verbMatch.index+verbMatch[0].length);
+   if(rest.length>=2 && !/[，,]/.test(rest.slice(0,2)))found.push({start:verbMatch.index,end:outcomeVerb.lastIndex,raw:rest,verb:verbMatch[1]});
  }
- // 最容易辨認的結構式中文 PICO：對於P，I相較於C，是否能...O
- let m=text.match(/(?:對於|針對|在)([^，。？！?]{2,100})(?:，|,)([^，。？！?]{2,130}?)(?:相較於|與|比起|比較於)([^，。？！?]{2,110})(?:，|,)([^。？！?]{3,160})/);
- if(m){v[0]=trimmed(m[1]);v[1]=trimmed(m[2]);v[2]=trimmed(m[3]);v[3]=trimmed(m[4]).replace(/^(?:是否(?:能夠|能|會)?|能否|可否|有沒有|能不能|是否可以|是否較|其)?(?:更有效地?|更準確地?|降低|提升|增加|改善|減少|改變|辨識|診斷|預測|導致|提高|較高|較低|對|與|在|能|有)/,'');}
- else {
-  let p=text.match(/(?:對於|針對|在|想了解|探討)([^，。？！?]{2,95}?)(?:，|而言|中|的)(?=，|\s|[^，。？！?])/);
-  if(p)v[0]=trimmed(p[1]);
-  let cmp=text.match(/([^，。？！?]{2,120}?)(?:相較於|比起|相比於|與)([^，。？！?]{2,100})(?:，|\s*(?:是否|能否|有何|的差異|之差異))/);
-  if(cmp){v[1]=trimmed(cmp[1].replace(/^(?:對於|針對)[^，]*，/,''));v[2]=trimmed(cmp[2]);}
-  if(kind==='meaning'){
-    let p2=text.match(/(?:想了解|了解|探討|對於)([^，。]{2,90}?(?:病人|患者|護理師|家屬|照顧者|成人|學生|長者))/);
-    if(p2)v[0]=trimmed(p2[1]);
-    let i2=text.match(/(?:對於|在|經歷)([^，。]{2,90}?(?:經驗|歷程|感受|處境|現象))/);
-    if(i2)v[1]=trimmed(i2[1]);
-    let o2=[...text.matchAll(/對(?!於)([^，。？！?]{2,90}?(?:的意義|的影響|的感受))/g)].pop();
-    if(o2)v[3]=trimmed(o2[1]);
-    if(!v[2]&&v[1])v[2]='無明確比較';
-  }
-  let outcome=text.match(/(?:是否能|能否|是否會|是否較|可以|能夠)(?:更有效地?|更準確地?|降低|減少|提升|提高|增加|改善|改變|辨識|診斷|預測|影響)([^。？！?，]{2,110})/);
-  if(outcome&&!v[3])v[3]=trimmed(outcome[1]);
+ if(found.length){
+   const hit=found[found.length-1];
+   v[3]=cleanOutcome(hit.raw.split(/[？?。！]/)[0].replace(/(?:在|於)\s*(?:住院期間|\d+\s*(?:天|週|個月|月|年)(?:內|後|期間)?)\s*$/,''));
+   body=trimmed(body.slice(0,hit.start));
  }
- if(kind==='intervention' && v[3] && !v[0]){
-   const mO=v[3].match(/^((?:老人|老年人|高齡者|長者|成人|兒童|病人|患者|孕婦|護理師))的(.+)$/);
-   if(mO){v[0]=mO[1];v[3]=mO[2];}
+ // 3. 解析對比句：「I 相較於 C」、「I 會比 C」、「I 比 C」。
+ // 不能在比較前的 I 部分以「會比」結尾時將「會」留在 I。
+ const comparative=body.match(/^(.+?)(?:相較於|相比於|比較於|與(?:之|其)?相比|比起|會比|比)(.+)$/);
+ if(comparative){
+   v[1]=trimmed(comparative[1]);
+   v[2]=cleanComparison(comparative[2]);
+ }else{
+   // 簡短介入問句：「下肢肌力訓練是否能改善老人的跌倒風險」
+   v[1]=trimmed(body.replace(/(?:是否|能否|可否|能不能|是否能|能|會)\s*$/,''));
  }
- if(kind==='meaning'&&!v[2]&&v[1])v[2]='無明確比較';
- if(v[3])v[3]=trimmed(v[3].replace(/(?:在|於)\s*(?:住院期間|\d+\s*(?:天|週|個月|月|年)(?:內|後|期間)?)\s*$/,''));
- if(v[3])v[3]=trimmed(v[3].replace(/^(?:否|能|可|會|使)/,''));
+ // 4. 未於句首發現 P 時，從 O 開頭尋找「老人 的 跌倒風險」等族群修飾語。
+ if(!v[0]&&v[3]){
+   const fromO=v[3].match(/^((?:(?:住院|社區|術後|接受[^，,]{1,12}治療的|罹癌的))?(?:老人|老年人|高齡者|長者|成人|兒童|青少年|病人|患者|護理師|照顧者|家屬|學生|孕婦|婦女))(?:的|之)(.+)$/);
+   if(fromO){v[0]=trimmed(fromO[1]);v[3]=trimmed(fromO[2]);}
+ }
+ // 5. 如果有清楚的 P 句首且還未取得 O，使用保守的結果擷取。
+ if(!v[3]){
+   const last=text.match(/(?:是否(?:能|可以|會)?|能否|能不能|會不會)?\s*(?:降低|減少|改善|提升|增加|提高|改變|辨識|診斷|影響)([^，。？！?]{2,100})/);
+   if(last)v[3]=cleanOutcome(last[1]);
+ }
+ // 6. 意義型為特殊題型：保留四欄，但未提及比較時可以寫「無明確比較」。
+ if(kind==='meaning'){
+   const mp=text.match(/(?:想了解|了解|探討|對於)([^，。]{2,90}?(?:病人|患者|護理師|家屬|照顧者|成人|學生|長者))/);
+   if(mp&&!v[0])v[0]=cleanPopulation(mp[1]);
+   const mi=text.match(/(?:對於|在|經歷)([^，。]{2,90}?(?:經驗|歷程|感受|處境|現象))/);
+   if(mi)v[1]=trimmed(mi[1]);
+   const mo=[...text.matchAll(/對(?!於)([^，。？！?]{2,90}?(?:的意義|的影響|的感受))/g)].pop();
+   if(mo)v[3]=trimmed(mo[1]);
+   if(v[1]&&!v[2])v[2]='無明確比較';
+ }
  if(kind==='diagnosis'&&v[3])v[3]=v[3].replace(/^(?:更準確)?(?:辨識|診斷)/,'');
- return {v:v.map(trimmed),time,notes:[]};
+ // 應保留原文未明確指出的欄位為空；不自行猜測比較措施。
+ return {v:v.map(trimmed),time,notes};
 }
 function effectiveFields(){return [...document.querySelectorAll('#detectedFields input')].map(x=>x.value.trim())}
-function showDraft(){if(!draft.analyzed)return;const s=SPECS[draft.kind];const v=draft.values;el('detectedFields').classList.remove('hidden');el('freeFeedback').classList.remove('hidden');el('freeQuestionWrap').classList.remove('hidden');
+function showDraft(){if(!draft.analyzed)return;const s=SPECS[draft.kind];const v=draft.values;el('detectedFields').classList.remove('hidden');el('freeFeedback').classList.remove('hidden');el('freeActions').classList.remove('hidden');
  const names=['P｜研究對象','I｜介入／關注現象','C｜比較／參照','O｜結果／經驗意義','T｜時間（選填）'];
  const all=[...v,draft.time];el('detectedFields').innerHTML=names.map((name,j)=>`<div class="detect-row"><label for="detected${j}">${name}</label><input id="detected${j}" type="text" value="${escapeHtml(all[j])}" placeholder="${j===4?'可留空':s.hints[j]||'可自行填寫'}"><small>${j===4?'時間不是必填項目；若不需要指定時間可留白。':j===2&&draft.kind==='meaning'?'質性研究可註明「無明確比較」。':'請核對辨識內容；若有誤，直接在此修改。'}</small></div>`).join('');
  el('detectedFields').querySelectorAll('input').forEach((inp,j)=>inp.addEventListener('input',()=>{if(j<4)draft.values[j]=inp.value;else draft.time=inp.value;evaluateDraft()}));evaluateDraft();}
@@ -185,7 +200,7 @@ el('tabFree').addEventListener('click',()=>setTab('free'));
 el('tabStructured').addEventListener('click',()=>setTab('structured'));
 el('analyzeBtn').addEventListener('click',analyzeFree);
 
-el('freeClearBtn').addEventListener('click',()=>{el('freeInput').value='';draft={values:['','','',''],time:'',kind:'intervention',analyzed:false};el('detectedFields').classList.add('hidden');el('freeFeedback').classList.add('hidden');el('freeQuestionWrap').classList.add('hidden');el('freeSummary').textContent='請在左側輸入臨床問題並點選「嘗試辨識」。';el('freeBadge').textContent='尚未分析'});
+el('freeClearBtn').addEventListener('click',()=>{el('freeInput').value='';draft={values:['','','',''],time:'',kind:'intervention',analyzed:false};el('detectedFields').classList.add('hidden');el('freeFeedback').classList.add('hidden');el('freeActions').classList.add('hidden');el('freeQuestion').textContent='對於＿＿（P），＿＿（I）相較於＿＿（C），是否能降低＿＿（O）？';el('freeSummary').textContent='請在左側輸入臨床問題並點選「嘗試辨識」。';el('freeBadge').textContent='尚未分析'});
 document.querySelectorAll('[data-free-example]').forEach(b=>b.addEventListener('click',()=>{el('freeInput').value=FREE_EXAMPLES[b.dataset.freeExample];analyzeFree()}));
 el('sendStructuredBtn').addEventListener('click',sendToStructured);
 el('freeCopyBtn').addEventListener('click',()=>copy(`PICO Learning Studio｜自由輸入初步辨識\n臨床問題：${el('freeInput').value}\n問題類型：${SPECS[draft.kind].zh}\n${['P','I','C','O'].map((x,i)=>`${x}：${draft.values[i]}`).join('\n')}\nT：${draft.time||'不指定'}\n\n參考問句：${el('freeQuestion').textContent}\n\n提醒：系統為規則式初步辨識，需人工確認。`));
